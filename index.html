@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECO-NPK CÁPSULAS: Fertilizante Circular y Sostenible</title>
+    <style>
+        /* Estilos Generales y Reset */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            scroll-behavior: smooth; /* Para el SPA scroll */
+        }
+        .container {
+            width: 85%;
+            margin: 0 auto;
+            max-width: 1200px;
+        }
+
+        /* Header y Navegación */
+        header {
+            background-color: #00796b; /* Verde-azul oscuro, corporativo */
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 1.8em;
+            letter-spacing: 1px;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: flex-end;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 0 15px;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: #80cbc4; /* Color de realce */
+        }
+
+        /* Secciones */
+        section {
+            padding: 80px 0;
+            min-height: 60vh;
+        }
+        #inicio {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://via.placeholder.com/1200x600/388e3c/ffffff?text=Fondo+Agricola+Circular'); /* Imagen de Placeholder */
+            background-size: cover;
+            color: white;
+            text-align: center;
+        }
+        #inicio h2 {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        #inicio p {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+        }
+        .cta-button {
+            background-color: #f9a825; /* Naranja/Amarillo fuerte para CTA */
+            color: #333;
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .cta-button:hover {
+            background-color: #ffb74d;
+        }
+
+        /* Títulos de Sección */
+        h3 {
+            font-size: 2.2em;
+            color: #00796b;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        /* El Producto (NPK) */
+        #producto p {
+            font-size: 1.1em;
+            text-align: justify;
+        }
+        .composicion-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+        }
+        .composicion-item {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            width: 30%;
+            text-align: center;
+        }
+        .composicion-item h4 {
+            color: #388e3c; /* Verde ambiental */
+            margin-top: 0;
+            font-size: 1.5em;
+        }
+
+        /* Impacto (Ventajas/Desventajas) - AJUSTE PARA QUITAR DESVENTAJAS */
+        #impacto {
+            background-color: #e0f2f1; /* Fondo muy claro para diferenciar */
+        }
+        .tabla-impacto {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+        .tabla-impacto th, .tabla-impacto td {
+            border: 1px solid #b2dfdb;
+            padding: 12px;
+            text-align: left;
+        }
+        .tabla-impacto th {
+            background-color: #80cbc4;
+            color: #004d40;
+        }
+        .ventaja { color: #388e3c; font-weight: bold; }
+        .desventaja { color: #d32f2f; }
+        /* Ajuste de ancho de la columna de ventaja */
+        .tabla-impacto th:nth-child(2),
+        .tabla-impacto td:nth-child(2) {
+            width: 75%; /* Ajuste para la única columna de contenido */
+        }
+        .tabla-impacto th:nth-child(3),
+        .tabla-impacto td:nth-child(3) {
+            display: none; /* Oculta la columna de desventaja */
+        }
+
+
+        /* Valorización - AJUSTE PARA QUITAR COLUMNAS */
+        .tabla-precios {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+        .tabla-precios th, .tabla-precios td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+        .tabla-precios th {
+            background-color: #f0f0f0;
+        }
+        /* Las columnas de Formato de Compra y Precio Estimado ya están ocultas del CSS,
+           y las columnas restantes son Sitio de Aplicación y Justificación de Valoración */
+        .tabla-precios th:nth-child(2),
+        .tabla-precios td:nth-child(2),
+        .tabla-precios th:nth-child(3),
+        .tabla-precios td:nth-child(3) {
+            /* Estas reglas no deberían ser necesarias si el HTML solo tiene dos columnas,
+               pero se mantienen por si se usó CSS para ocultar las columnas 2 y 3 originales.
+               En el HTML actual, solo hay dos columnas (1 y 2). */
+        }
+        .precio-alto { color: #d32f2f; font-weight: bold; }
+        .precio-medio { color: #f9a825; font-weight: bold; }
+        .precio-bajo { color: #388e3c; font-weight: bold; }
+
+        /* Footer y Contacto */
+        footer {
+            background-color: #263238; /* Gris oscuro */
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        .certificaciones img {
+            height: 50px;
+            margin: 10px;
+            opacity: 0.8;
+        }
+        .contact-info p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h1>🌱 ECO-NPK CÁPSULAS</h1>
+                <nav>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#producto">Producto</a></li>
+                        <li><a href="#impacto">Impacto</a></li>
+                        <li><a href="#precios">Precios</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="inicio">
+            <div class="container">
+                <h2>♻️ BIOCÁPSULAS FERTILIZANTES:CONTENIDO NPK CIRCULAR Y SOSTENIBLE</h2>
+                <p>Transformamos residuos orgánicos en la fuente de vida para tus cultivos. Cierra el ciclo de nutrientes con la Economía Circular.</p>
+                <a href="#producto" class="cta-button">¡Descrubre cómo funciona nuestro producto!</a>
+            </div>
+        </section>
+
+        <section id="producto" class="container">
+            <h3>La Ingeniería Ambiental al Servicio de tu cultivo</h3>
+            <p>Como ingenieros ambientales, hemos diseñado una producto de liberación lenta que no solo aporta NPK, sino que devuelve materia orgánica y microorganismos esenciales al suelo. Esto es innovación agrícola hecha cápsula.</p>
+
+            <h4>Composición y Origen Circular</h4>
+            <p>Nuestras biocápsulas se elaboran a partir de residuos orgánicos biodegradables como cáscaras de plátano, espinas y vísceras de pescado, y huesos de pollo, garantizando el máximo aprovechamiento de estos subproductos y aportando un impacto ambiental positivo.</p>
+            
+            <div class="composicion-list">
+                <div class="composicion-item">
+                    <h4>N (Nitrógeno)</h4>
+                    <p>Crecimiento vegetativo de la planta. 
+Obtenido de hidrolizado de pescado.</p>
+                </div>
+                <div class="composicion-item">
+                    <h4>P (Fósforo)</h4>
+                    <p>Fortalece el desarrollo de raíces y floración de la planta. 
+Obtenido de cáscaras de plátano.</p>
+                </div>
+                <div class="composicion-item">
+                    <h4>K (Potasio)</h4>
+                    <p>Mejora la resistencia y calidad de la planta.
+ Obtenido de huesos de pollo.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="impacto">
+            <div class="container">
+                <h3>Evaluación-Beneficio: El Valor de la Sostenibilidad</h3>
+                <table class="tabla-impacto">
+                    <thead>
+                        <tr>
+                            <th>Aspecto</th>
+                            <th>✅ Ventajas (Enfoque Ambiental)</th>
+                            </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ambiental</td>
+                            <td class="ventaja">Cierre de Ciclo:Reducción de residuos y disminución del impacto ecológico.</td>
+                            </tr>
+                        <tr>
+                            <td>Suelo</td>
+                            <td class="ventaja">Regeneración: Aporta materia orgánica que mejora la estructura del suelo, aireación y retención de agua.</td>
+                            </tr>
+                        <tr>
+                            <td>Agronómico</td>
+                            <td class="ventaja">Liberación controlada:Nutrición eficientes y liberación controlada de nutrientes NPK.</td>
+                            </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="Valorización" class="container">
+            <h3>Valor Real por un Futuro Sostenible: Valorización según tu Proyecto</h3>
+                        <table class="tabla-precios">
+                <thead>
+                    <tr>
+                        <th>Sitio de Aplicación</th>
+                        <th>Justificación de Valoración</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Jardinería Urbana / Viveros</td>
+                        <td>Inversión premium por conveniencia y garantía de origen ecológico (Alto valor añadido).</td>
+                    </tr>
+                    <tr>
+                        <td>Agricultura Orgánica y Cultivos de Alto Valor</td>
+                        <td>Compensación por la certificación orgánica, calidad de la cosecha y demanda del mercado sostenible.</td>
+                    </tr>
+                    <tr>
+                        <td>Reforestación / Recuperación de Suelos</td>
+                        <td>Estrategia de bajo costo por tonelada para maximizar el impacto de la remediación a gran escala.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 20px; font-style: italic;">Nota: El precio final se negocia en función de la cercanía a nuestra planta de procesamiento (reducción de costos logísticos).</p>
+        </section>
+
+    </main>
+
+    <footer id="contacto">
+        <div class="container">
+            <h3>Únete al Ciclo: Contacto y Garantía de Calidad</h3>
+            <div class="contact-info">
+                <p><strong>Oficinas Centrales:</strong> [Planta de Valorización Cartagena, Bolívar YARUMA S.A.S.]</p>
+                <p><strong>Correo Electrónico:</strong> yaruma.info@econpk.com</p>
+                <p><strong>Teléfono:</strong> +[(605) 3514752]</p>
+            </div>
+            
+            <h4 style="color: #80cbc4; margin-top: 30px;">Sellos de Compromiso y Calidad Ambiental</h4>
+            <div class="certificaciones">
+                <img src="https://via.placeholder.com/100x50/388e3c/ffffff?text=Orgánico" alt="Sello Orgánico">
+                <img src="https://via.placeholder.com/100x50/00796b/ffffff?text=Eco+Circular" alt="Sello Economía Circular">
+                <img src="https://via.placeholder.com/100x50/263238/ffffff?text=ISO+14001" alt="Sello ISO 14001">
+            </div>
+
+            <p style="margin-top: 20px;">© 2025 ECO-NPK **BIOCÁPSULAS FERTILIZANTES**. "Donde ustedes ven un fin; nosotros vemos un nuevo ciclo de vida"</p>
+        </div>
+    </footer>
+
+</body>
+</html>
